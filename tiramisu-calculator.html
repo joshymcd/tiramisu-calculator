@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiramisu · by biscuit weight</title>
+<style>
+:root{color-scheme:light;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,#252222);--line:var(--border,#bcb5ad);--panel:var(--card,#f3f0eb);--ink:var(--primary,#784631)}
+*{box-sizing:border-box}body{margin:0}main{max-width:960px;margin:auto;padding:0 0 24px}h1{font-size:clamp(1.8rem,5vw,2.7rem);letter-spacing:-.045em;margin:12px 0}h2{font-size:1.2rem;margin:0 0 16px}p{line-height:1.55;margin:10px 0}.intro{max-width:720px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;color:var(--ink);font-weight:750}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius,14px);padding:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:.94rem;font-weight:650}input,select,button{font:inherit;color:inherit}input,select{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--background,#fff);min-height:44px}select{padding-right:24px}.wide{grid-column:1/-1}small,.note{font-size:.88rem;line-height:1.5;font-weight:400}small{display:block;margin-top:6px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.metric{border-bottom:2px solid var(--ink);padding:8px 0 14px}.metric strong{display:block;font-size:1.65rem;letter-spacing:-.03em}.metric span{font-size:.88rem}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.88rem}td:last-child{font-variant-numeric:tabular-nums}ol{padding-left:23px;line-height:1.6}li{padding:5px 0}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{background:var(--ink);color:var(--primary-foreground,#fff);border:0;padding:11px 16px;border-radius:8px;cursor:pointer}button.secondary{background:var(--panel);color:inherit;border:1px solid var(--line)}:focus-visible{outline:3px solid var(--ring,#a67b5b);outline-offset:3px}summary{font-weight:650;cursor:pointer;padding:10px 0}details{border-top:1px solid var(--line);margin-top:16px}.warning{background:var(--warning-surface,#fff1d1);color:var(--warning-foreground,#593e00);border-radius:8px;padding:14px}.status{font-size:.9rem;align-self:center}.muted{opacity:.8}code{font-size:.9em}a{color:inherit}#error:empty{display:none}[hidden]{display:none!important}@media(max-width:650px){.grid{grid-template-columns:1fr}.metrics{gap:8px}.metric strong{font-size:1.3rem}.panel{padding:16px}}@media print{form,.tools,details,.intro{display:none}main{max-width:none}.grid{display:none}body{color:#000}.panel{background:none}button{display:none}}
+</style></head><body><main>
+<header><div class="eyebrow">A weight-based adaptation</div><h1>Tiramisu, recalculated.</h1><p class="intro">Start with the biscuits you actually have. Scale the coffee by biscuit weight, keep the cream per biscuit, and choose how to round your espresso shots.</p></header>
+<form id="form"><div class="grid">
+<section class="panel"><h2>Your biscuits & recipe</h2><div class="fields">
+<label>Weight of one biscuit (g)<input id="weight" type="number" min="0.1" max="1000" step="any" value="7" required></label>
+<label>Number of biscuits<input id="count" type="number" min="1" max="10000" step="1" value="4" required></label>
+<label class="wide">Coffee liquid target (%)<input id="wetness" type="number" min="1" max="200" step="any" value="100" required><small>100% = original liquid-to-biscuit ratio. Lower values reduce liquid only.</small></label>
+</div></section>
+<section class="panel"><h2>Your espresso</h2><div class="fields">
+<label>Grounds per double shot (g)<input id="dose" type="number" min="0.1" max="100" step="any" value="18" required></label>
+<label>Espresso yield per double (g)<input id="yield" type="number" min="0.1" max="500" step="any" value="36" required><small>Finished espresso in the cup, before adding water.</small></label>
+<label class="wide">Whole shots or a measured portion?<select id="strategy"><option value="nearest">Nearest whole shot — suggested</option><option value="down">Round down — less coffee</option><option value="up">Round up — more coffee</option><option value="partial">Measure the exact espresso portion</option></select><small>A “shot” means one double espresso. The exact requirement and fraction of the last shot appear below. The liquid target stays the same whichever option you choose.</small></label>
+<div class="wide note"><strong>Less liquid is a separate adjustment.</strong><p>Changing the liquid percentage keeps the nominal grounds requirement fixed, so the soak becomes more concentrated. Biscuit weight alone cannot predict absorption.</p></div>
+</div></section></div></form>
+<div id="error" role="alert" class="warning"></div>
+<section id="results" aria-live="polite" aria-atomic="true"></section>
+<div class="tools"><button type="button" id="copy">Copy recipe</button><button type="button" class="secondary" id="print">Print / save PDF</button><button type="button" class="secondary" id="reset">Reset</button><span id="status" class="status" role="status"></span></div>
+<details><summary>The maths & what changed</summary>
+<p>The captured original calculator uses, per biscuit: <strong>4.5 g nominal grounds, 15 g finished coffee liquid, 20 g mascarpone, 4 g sugar, 0.25 yolk and 0.25 saline drop</strong>. It has no biscuit-weight input.</p>
+<p>The reference is fixed at <strong>8.34 g per biscuit</strong>, the measured average you supplied. <code>equivalent biscuits = quantity × biscuit weight ÷ 8.34</code>. Nominal grounds, finished coffee liquid and saline scale with equivalent biscuits. Mascarpone, sugar and yolks stay tied to actual biscuit count: 20 g, 4 g and 0.25 yolk per biscuit.</p>
+<p>Biscuit weight is a practical starting point for coffee absorption; it does not establish whether a biscuit is smaller, less dense or differently formulated. Keeping cream per biscuit is the chosen recipe preference.</p>
+<p>Yolks are shown as a decimal count. You choose the whole-yolk amount; the suggestion uses the nearest whole yolk, with halves rounding up and a minimum of one for a non-empty batch. Rounding changes the cream proportions. Fractional saline drops are approximate: round to the nearest drop to taste. Saline is James’s 20% salt-by-mass solution: 5 g salt dissolved in 20 g water. Saline keeps its nominal scaling even when you change liquid percentage.</p>
+<p><strong>Shot choices:</strong> exact doubles = nominal grounds ÷ grounds per double. The fractional remainder is shown as a percentage of one double. Nearest-whole mode rounds at 0.5, with a minimum of one double; round-down and round-up modes let you choose explicitly. Using all of a rounded number of shots changes nominal coffee concentration, even though dilution keeps the final liquid target fixed. The calculator shows the percentage difference.</p>
+<p><strong>James’s original rounding:</strong> he rounds down below a fractional part of 0.4 and up at 0.4 or above. For example, 3.39 becomes 3 doubles and 3.40 becomes 4. His liquid target stays fixed. This calculator instead offers the explicit choices above.</p>
+<p><strong>Measured-portion mode:</strong> brew enough whole doubles, stir the combined espresso, then weigh out only the calculated portion. This preserves the nominal coffee amount but can leave spare espresso. All estimates assume consistent dose and yield; actual extraction also affects strength. Water additions assume your stated yield: weigh the espresso you actually use, then top up to the final liquid target.</p>
+<p>This adaptation is based on the calculator source and video description captured in your supplied exports. The 8.34 g reference comes from the measured average you quoted, not a weight parameter in James’s original code.</p>
+<p>Original references: <a href="https://www.jameshoffmann.co.uk/tiramisu-calculator" target="_blank" rel="noreferrer">James’s calculator</a> · <a href="https://www.youtube.com/watch?v=o3AMALUTp8o" target="_blank" rel="noreferrer">Recipe video</a>. This file runs offline; those links are optional.</p>
+</details></main>
+<script>
+'use strict';
+function calculate(p){
+ for(const k of ['weight','count','wetness','dose','yield']){if(!Number.isFinite(p[k])||p[k]<=0)throw Error('Enter a positive number in every numeric field.');}
+ if(!Number.isInteger(p.count))throw Error('Use a whole number of biscuits. For broken biscuits, use their average weight and a whole-number count.');
+ const mass=p.weight*p.count, equivalent=mass/8.34, creamUnits=p.count;
+ const nominal=equivalent*4.5, liquid=equivalent*15*p.wetness/100, exactShots=nominal/p.dose;
+ const lower=Math.floor(exactShots), fraction=exactShots-lower;
+ const upper=Math.ceil(exactShots-1e-10);
+ const shots=p.strategy==='down'?Math.floor(exactShots+1e-10):p.strategy==='nearest'?Math.max(1,Math.floor(exactShots+0.5+1e-10)):upper;
+ const usedShots=p.strategy==='partial'?exactShots:shots;
+ const espresso=usedShots*p.yield, brewed=shots*p.yield, water=liquid-espresso;
+ return {mass,equivalent,nominal,liquid,exactShots,shots,espresso,brewed,water,spare:Math.max(0,brewed-espresso),grounds:shots*p.dose,usedGrounds:usedShots*p.dose,deviation:(usedShots/exactShots-1)*100,mascarpone:creamUnits*20,sugar:creamUnits*4,yolks:creamUnits*.25,suggestedYolks:Math.max(1,Math.round(creamUnits*.25)),saline:equivalent*.25};
+}
+const form=document.getElementById('form'),results=document.getElementById('results'),error=document.getElementById('error'),status=document.getElementById('status');
+let recipeText='';
+const fmt=(n,d=1)=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:d}).format(Math.abs(n)<1e-9?0:n);
+function read(){const p={};for(const el of form.querySelectorAll('input,select'))p[el.id]=el.tagName==='INPUT'?Number(el.value):el.value;return p;}
+function render(){
+ status.textContent='';
+ try{
+ if(!form.checkValidity())throw Error('Check the inputs: use positive values within the displayed field limits and a whole biscuit count.');
+ const p=read(),r=calculate(p);error.textContent='';results.hidden=false;
+ const warnings=[];
+ if(r.water<-.05)warnings.push(`Your calculated espresso portion (${fmt(r.espresso)} g) exceeds the ${fmt(r.liquid)} g liquid target. Dilution cannot fix this. Reduce espresso yield per double to ${fmt(r.liquid/(p.strategy==='partial'?r.exactShots:r.shots),2)} g or less, or increase the liquid target. Using less espresso would reduce the nominal coffee amount.`);
+ if(r.shots===0)warnings.push('Rounding down gives zero shots for this batch. Choose round up, nearest whole shot or a measured portion to include coffee.');
+ if(p.strategy!=='partial'&&Math.abs(r.deviation)>.05)warnings.push(`Whole-shot rounding uses ${fmt(Math.abs(r.deviation))}% ${r.deviation>0?'more':'less'} grounds than the nominal target while keeping the liquid target fixed.`);
+ const perLayer=r.liquid/2,odd=p.count%2!==0;
+ const whole=Math.floor(r.exactShots+1e-10),percentage=Math.max(0,r.exactShots-whole)*100;
+ const shotDescription=percentage<.00001?`${whole} whole double shot${whole===1?'':'s'}`:whole===0?`${fmt(percentage,1)}% of one double shot`:`${whole} whole double shot${whole===1?'':'s'} + ${fmt(percentage,1)}% of another`;
+ const shotSummary=`Exact requirement: ${fmt(r.exactShots,3)} double shots — ${shotDescription}. Selected: brew ${r.shots}; ${p.strategy==='partial'?'use the measured portion':'use all the espresso'}.`;
+ const steps=[`Prepare the cream: use ${fmt(r.yolks,2)} yolks before rounding (suggestion: ${r.suggestedYolks} whole yolk${r.suggestedYolks===1?'':'s'}; you choose up or down), ${fmt(r.sugar)} g sugar and ${fmt(r.mascarpone)} g mascarpone. Prepare the yolks following your chosen recipe method, then beat with the sugar for 4–5 minutes until thickened. Incorporate mascarpone in thirds on low speed.`,
+ `Brew ${r.shots} double espresso${r.shots===1?'':'s'}, each with ${fmt(p.dose)} g grounds and ${fmt(p.yield)} g espresso yield. Total grounds to grind: ${fmt(r.grounds)} g; expected espresso: ${fmt(r.brewed)} g.`,
+ p.strategy==='partial'?`Stir the combined espresso and weigh out ${fmt(r.espresso)} g for the tiramisu. There will be about ${fmt(r.spare)} g spare espresso.`:`Use all ${fmt(r.espresso)} g espresso.`,
+ r.water>=-.05?`Add ${fmt(Math.max(0,r.water))} g water to reach ${fmt(r.liquid)} g total coffee liquid. Cool completely. Add approximately ${fmt(r.saline,2)} drops of 20% saline.`:'Resolve the espresso/liquid mismatch above before assembling.',
+ `Divide biscuits and coffee between two layers (${fmt(perLayer)} g coffee per equal layer).${odd?' Split one biscuit between layers for equal biscuit mass; otherwise allocate coffee in proportion to each layer’s biscuit mass.':''} Dunk the non-sugared side, then turn over into the dish. Brush the rest of each layer’s coffee onto its biscuits. Spread half the cream over each layer.`,
+ 'Refrigerate for at least 8 hours, ideally 24. Dust with cocoa just before serving.'];
+ const rows=[['Biscuits',`${p.count} × ${fmt(p.weight,2)} g = ${fmt(r.mass)} g`],['Mascarpone',`${fmt(r.mascarpone)} g`],['Sugar',`${fmt(r.sugar)} g`],['Egg yolks',`${fmt(r.yolks,2)} yolks · suggest ${r.suggestedYolks} whole (your choice)`],['Coffee liquid, after dilution',`${fmt(r.liquid)} g`],['Saline, 20% by mass',`≈ ${fmt(r.saline,2)} drops`],['Cocoa powder','To finish']];
+ results.innerHTML=`<div class="metrics"><div class="metric"><strong>${fmt(r.mass)} g</strong><span>Total biscuit weight</span></div><div class="metric"><strong>${fmt(r.liquid)} g</strong><span>Finished coffee liquid</span></div><div class="metric"><strong>${fmt(r.nominal)} g</strong><span>Nominal grounds equivalent</span></div></div>${warnings.map(w=>`<p class="warning">${w}</p>`).join('')}<section class="panel"><h2>Your recipe</h2><p><strong>${shotSummary}</strong></p><p class="note">Coffee uses a fixed 8.34 g reference. Cream follows biscuit count. Liquid target: ${fmt(p.wetness)}%.</p><div class="table-wrap"><table><thead><tr><th scope="col">Ingredient</th><th scope="col">Amount</th></tr></thead><tbody>${rows.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div><h2 style="margin-top:24px">Make it</h2><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol><p class="note muted">Exact doubles equivalent: ${fmt(r.exactShots,3)}. Brew ${r.shots}; use ${fmt(r.espresso)} g espresso${r.water>=-.05?` + ${fmt(Math.max(0,r.water))} g water`:''}. Amounts are rounded only for display.</p></section>`;
+ recipeText=`TIRAMISU BY BISCUIT WEIGHT\nReference biscuit: 8.34 g; cream by count; liquid ${p.wetness}%\n${shotSummary}\n\n${warnings.length?'CHECK BEFORE MAKING: '+warnings.join('\n')+'\n\n':''}${rows.map(x=>x.join(': ')).join('\n')}\n\n${steps.map((s,i)=>`${i+1}. ${s}`).join('\n\n')}\n\nAdapted from James Hoffmann. Decimal yolks are shown before rounding; choose your whole-yolk count.`;
+ }catch(e){error.textContent=e.message;results.hidden=true;recipeText='';}
+}
+form.addEventListener('input',render);form.addEventListener('change',render);form.addEventListener('submit',e=>e.preventDefault());
+document.getElementById('reset').onclick=()=>{form.reset();render();};
+document.getElementById('print').onclick=()=>{if(recipeText)window.print();};
+document.getElementById('copy').onclick=async()=>{if(!recipeText){status.textContent='Correct the inputs first.';return;}try{await navigator.clipboard.writeText(recipeText);status.textContent='Recipe copied.';}catch{const a=document.createElement('textarea');a.value=recipeText;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch{}a.remove();status.textContent=ok?'Recipe copied.':'Clipboard unavailable here. Use Print / save PDF instead.';}};
+render();
+</script></body></html>
