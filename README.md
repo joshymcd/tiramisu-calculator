@@ -61,7 +61,7 @@ analytics. No API key is embedded in this repository.
 ## License
 
 The original code and documentation in this repository are available under the
-[MIT License](LICENSE), copyright © 2026 Josh McDonald. You may reuse, modify
+[MIT License](LICENSE), copyright © 2026 Joshua McDonald. You may reuse, modify
 and distribute them, including commercially, while retaining the copyright
 and license notice.
 
