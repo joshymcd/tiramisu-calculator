@@ -34,3 +34,17 @@ This adjustment calculates equivalent reference biscuits as `biscuit quantity ×
 Open `index.html` in a browser. All CSS and JavaScript are inline; there are no dependencies or build steps. `tiramisu-calculator.html` is the identical standalone download. Both versions include recipe copying and printing to PDF, with credit to James and links to his original work.
 
 GitHub Pages publishes the root `index.html` from `main`. Keep the two HTML files identical when making changes.
+
+## License
+
+The original code and documentation in this repository are available under the
+[MIT License](LICENSE), copyright © 2026 Josh McDonald. You may reuse, modify
+and distribute them, including commercially, while retaining the copyright
+and license notice.
+
+This license does not grant rights to James Hoffmann’s original video, original
+calculator, branding or other third-party material. Credit for his recipe and
+original calculator remains with him; links above point to his original work.
+
+Both standalone HTML files include the full MIT notice in their source so that
+it travels with downloaded copies.

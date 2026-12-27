@@ -1,4 +1,27 @@
 <!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Josh McDonald
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiramisu Recipe Adjuster · Based on James Hoffmann’s recipe</title><meta name="description" content="An independent adjustment to James Hoffmann’s tiramisu recipe: account for biscuit weight and choose how to handle fractional espresso shots and yolk quantities.">
 <style>
 :root{color-scheme:light;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,#252222);--line:var(--border,#bcb5ad);--panel:var(--card,#f3f0eb);--ink:var(--primary,#784631)}
@@ -30,7 +53,7 @@
 <p><strong>Measured-portion mode:</strong> brew enough whole doubles, stir the combined espresso, then weigh out only the calculated portion. This preserves the nominal coffee amount but can leave spare espresso. All estimates assume consistent dose and yield; actual extraction also affects strength. Water additions assume your stated yield: weigh the espresso you actually use, then top up to the final liquid target.</p>
 <p>This tool builds on James’s recipe and calculator. Its changes are biscuit-weight scaling for coffee and saline, explicit options for fractional espresso shots, and decimal yolk counts with a rounding suggestion. The fixed 8.34 g reference is used for that adjustment; James’s original calculator has no biscuit-weight input.</p>
 <p>Original work by James Hoffmann: <a href="https://www.jameshoffmann.co.uk/tiramisu-calculator" target="_blank" rel="noreferrer">Original calculator</a> · <a href="https://www.youtube.com/watch?v=o3AMALUTp8o" target="_blank" rel="noreferrer">Original recipe video</a>. The original video explains the full preparation method. This adjustment also works offline.</p>
-</details><footer class="credit note"><p>Recipe and original calculator: James Hoffmann. This is an independent adjustment for biscuit weight and fractional quantities.</p></footer></main>
+</details><footer class="credit note"><p>Recipe and original calculator: James Hoffmann. This is an independent adjustment for biscuit weight and fractional quantities.</p><p>Original code and documentation: © 2026 Josh McDonald · <a href="https://github.com/joshymcd/tiramisu-calculator/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>. James Hoffmann’s original work is credited separately and is not licensed by this project.</p></footer></main>
 <script>
 'use strict';
 function calculate(p){
