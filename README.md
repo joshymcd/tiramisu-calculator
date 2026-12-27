@@ -31,9 +31,32 @@ This adjustment calculates equivalent reference biscuits as `biscuit quantity ×
 
 ## Use offline
 
-Open `index.html` in a browser. All CSS and JavaScript are inline; there are no dependencies or build steps. `tiramisu-calculator.html` is the identical standalone download. Both versions include recipe copying and printing to PDF, with credit to James and links to his original work.
+Open `index.html` in a browser. Calculator CSS and JavaScript are inline, with no build step or runtime dependency for the calculations. The page also loads the external analytics script described below; the calculator still works if that script is unavailable or the browser is offline. `tiramisu-calculator.html` is the identical standalone download. Both versions include recipe copying and printing to PDF, with credit to James and links to his original work.
 
 GitHub Pages publishes the root `index.html` from `main`. Keep the two HTML files identical when making changes.
+
+## Analytics
+
+Both HTML files load [One Dollar Stats](https://onedollarstats.com/) using the
+provider’s [standard installation snippet](https://docs.onedollarstats.com/installation):
+
+```html
+<script defer src="https://assets.onedollarstats.com/stonks.js"></script>
+```
+
+This is a third-party network dependency for usage analytics, separate from the
+inline calculator. It loads from `assets.onedollarstats.com`; the provider’s
+default collection endpoint is `collector.onedollarstats.com/events`. Page-view
+collection uses the provider’s defaults; no custom events or form-value tracking
+are configured by this project. The calculator works without analytics.
+
+The page footer links to [One Dollar Stats’ privacy information](https://onedollarstats.com/privacy).
+The analytics service and externally loaded script are not covered by this
+project’s MIT license. To remove analytics, delete the script tag from both
+HTML files and update the footer and this section.
+
+Add `tiramisu.joshmc.dev` to your One Dollar Stats dashboard to receive its
+analytics. No API key is embedded in this repository.
 
 ## License
 
